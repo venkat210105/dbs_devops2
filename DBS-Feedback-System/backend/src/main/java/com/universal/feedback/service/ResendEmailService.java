@@ -22,7 +22,7 @@ public class ResendEmailService {
     @Value("${resend.testing.mode:true}")
     private boolean testingMode;
 
-    @Value("${resend.testing.email:venkatmariserla001@gmail.com}")
+    @Value("${resend.testing.email:}")
     private String testingEmail;
 
     private final RestTemplate restTemplate = new RestTemplate();

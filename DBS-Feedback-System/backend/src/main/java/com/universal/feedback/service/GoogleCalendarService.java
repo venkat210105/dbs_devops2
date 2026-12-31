@@ -15,6 +15,12 @@ import java.util.TimeZone;
 
 @Service
 public class GoogleCalendarService {
+
+    @org.springframework.beans.factory.annotation.Value("${app.admin.email:}")
+    private String adminEmailAddress;
+
+    @org.springframework.beans.factory.annotation.Value("${app.universal.employee.email:}")
+    private String techGuyEmailAddress;
     @org.springframework.beans.factory.annotation.Value("${google.oauth.refreshToken}")
     private String storedRefreshToken;
 
@@ -49,8 +55,8 @@ public class GoogleCalendarService {
         .setDescription(description)
         .setVisibility("default");
     // Add admin, dummy Universal tech guy, and customer as attendees
-        String adminEmail = "venkatmariserla001@gmail.com";
-        String techGuyEmail = "venkatmariserla02@gmail.com";
+        String adminEmail = adminEmailAddress;
+        String techGuyEmail = techGuyEmailAddress;
         List<EventAttendee> attendees = new java.util.ArrayList<>();
         attendees.add(new EventAttendee().setEmail(adminEmail));
         attendees.add(new EventAttendee().setEmail(techGuyEmail));

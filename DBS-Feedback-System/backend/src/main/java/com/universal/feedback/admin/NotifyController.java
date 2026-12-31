@@ -14,13 +14,16 @@ import java.util.Map;
 public class NotifyController {
     private final EmailService emailService;
 
+    @org.springframework.beans.factory.annotation.Value("${app.universal.employee.email:}")
+    private String defaultRecipient;
+
     public NotifyController(EmailService emailService) {
         this.emailService = emailService;
     }
 
     @PostMapping("/notify")
     public ResponseEntity<?> notifyTeam(@RequestBody Map<String, Object> payload) {
-        String to = (String) payload.getOrDefault("to", "venkatmariserla02@gmail.com");
+        String to = (String) payload.getOrDefault("to", defaultRecipient);
         String subject = (String) payload.getOrDefault("subject", "Universal Notification");
         String body = (String) payload.getOrDefault("body", "");
         try {

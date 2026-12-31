@@ -6,12 +6,12 @@ Add these to your Railway backend service:
 # Email Agent Configuration (for inbox monitoring)
 EMAIL_IMAP_HOST="imap.gmail.com"
 EMAIL_IMAP_PORT="993"
-EMAIL_USERNAME="venkatmariserla001@gmail.com"
+EMAIL_USERNAME="your-email@example.com"
 
 # Spring Mail Configuration (for sending emails)
 SPRING_MAIL_HOST="smtp.gmail.com"
 SPRING_MAIL_PORT="587"
-SPRING_MAIL_USERNAME="venkatmariserla001@gmail.com"
+SPRING_MAIL_USERNAME="your-email@example.com"
 SPRING_MAIL_PASSWORD="mwcgugpqzslutzjt"
 
 # Email Agent Settings
@@ -32,9 +32,9 @@ SPRING_DATASOURCE_USERNAME="${{MySQL.MYSQLUSER}}"
 SPRING_DATASOURCE_PASSWORD="${{MySQL.MYSQLPASSWORD}}"
 
 # Email Sending (SMTP)
-SMTP_USERNAME="venkatmariserla001@gmail.com"
+SMTP_USERNAME="your-email@example.com"
 SMTP_PASSWORD="mwcgugpqzslutzjt"
-SPRING_MAIL_USERNAME="venkatmariserla001@gmail.com"
+SPRING_MAIL_USERNAME="your-email@example.com"
 SPRING_MAIL_PASSWORD="mwcgugpqzslutzjt"
 SPRING_MAIL_HOST="smtp.gmail.com"
 SPRING_MAIL_PORT="587"
@@ -42,10 +42,10 @@ SPRING_MAIL_PORT="587"
 # Email Receiving (IMAP - for monitoring inbox)
 EMAIL_IMAP_HOST="imap.gmail.com"
 EMAIL_IMAP_PORT="993"
-EMAIL_USERNAME="venkatmariserla001@gmail.com"
+EMAIL_USERNAME="your-email@example.com"
 
 # OAuth
-GOOGLE_CLIENT_SECRET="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"
+GOOGLE_CLIENT_SECRET="<your-google-client-secret>"
 
 # Application URLs
 APP_UI_BASE_URL="https://feedback-frontend.netlify.app"

@@ -70,7 +70,7 @@ docker compose logs -f backend
 
 ## Environment Variables (compose defaults)
 
-- MySQL: `MYSQL_DATABASE=universal_feedback`, `MYSQL_USER=universal_user`, `MYSQL_PASSWORD=universal_pass123`, `MYSQL_PORT=3307`
+- MySQL: `MYSQL_DATABASE=universal_feedback`, `MYSQL_USER=universal_user`, `MYSQL_PASSWORD=<your-db-password>`, `MYSQL_PORT=3307`
 - Backend: `SPRING_PROFILES_ACTIVE=docker`, DB URL points to `mysql`
 - Orchestrator: `BACKEND_URL=http://backend:8085`, `ML_URL=http://ml-service:5000`
 - Frontend: `REACT_APP_API_URL=http://localhost:8085`, `REACT_APP_CHATBOT_URL=http://localhost:4002`
@@ -80,10 +80,10 @@ docker compose logs -f backend
 
 To let the backend watch an inbox and turn emails into feedback:
 
-1. Create a Gmail App Password for the account `venkatmariserla001@gmail.com`.
+1. Create a Gmail App Password for the account `your-email@example.com`.
 2. Provide the credentials to the backend via environment variables (compose already wires these):
 
-- `SMTP_USERNAME=venkatmariserla001@gmail.com`
+- `SMTP_USERNAME=your-email@example.com`
 - `SMTP_PASSWORD=<your-app-password>`
 - Optionally tune: `EMAIL_IMAP_HOST`, `EMAIL_IMAP_PORT`, `EMAIL_REQUIRED_FIELDS`
 

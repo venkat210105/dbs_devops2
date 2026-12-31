@@ -1341,7 +1341,7 @@ UI shows summary: "Processed 50 sessions, created 50 feedbacks"
 
 ### 9.4 Email Feedback Flow
 ```
-User sends email to venkatmariserla001@gmail.com
+User sends email to your-email@example.com
     ↓
 EmailReviewAgent polls IMAP every 60s
     ↓
@@ -1418,14 +1418,14 @@ docker compose up -d --build backend
 ```bash
 MYSQL_DATABASE=universal_feedback
 MYSQL_USER=universal_user
-MYSQL_PASSWORD=universal_pass123
+MYSQL_PASSWORD=<your-db-password>
 MYSQL_PORT=3307
 
 SPRING_PROFILES_ACTIVE=docker
 ML_SERVICE_URL=http://ml-service:5000
 
 # Email agent (Gmail)
-SMTP_USERNAME=venkatmariserla001@gmail.com
+SMTP_USERNAME=your-email@example.com
 SMTP_PASSWORD=<app-password>
 EMAIL_IMAP_HOST=imap.gmail.com
 EMAIL_IMAP_PORT=993
@@ -1605,7 +1605,7 @@ pytest
 
 ### Contact
 - **Project Lead**: Venkat Mariserla
-- **Email**: venkatmariserla001@gmail.com
+- **Email**: your-email@example.com
 - **Repository**: [GitHub Link]
 
 ---

@@ -7,7 +7,7 @@ This document lists key configuration entries and environment variables.
 - Database
   - `SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/universal_feedback?...`
   - `SPRING_DATASOURCE_USERNAME=universal_user`
-  - `SPRING_DATASOURCE_PASSWORD=universal_pass123`
+  - `SPRING_DATASOURCE_PASSWORD=<your-db-password>`
   - `SPRING_JPA_HIBERNATE_DDL_AUTO=update`
 - Orchestrator forwarding
   - `orchestrator.url` (default `http://orchestrator:5050`)
@@ -28,7 +28,7 @@ The backend can automatically ingest customer reviews sent by email and create f
 - IMAP connection (defaults work for Gmail)
   - `EMAIL_IMAP_HOST=imap.gmail.com`
   - `EMAIL_IMAP_PORT=993`
-  - `spring.mail.username` → Gmail address (e.g. `venkatmariserla001@gmail.com`)
+  - `spring.mail.username` → Gmail address (e.g. `your-email@example.com`)
   - `spring.mail.password` → App Password for the Gmail account (not your login password)
 - Required fields to extract (comma-separated)
   - `EMAIL_REQUIRED_FIELDS=customerName,userEmail,productId,rating,comment`
@@ -59,5 +59,5 @@ Notes:
 
 - `MYSQL_DATABASE=universal_feedback`
 - `MYSQL_USER=universal_user`
-- `MYSQL_PASSWORD=universal_pass123`
+- `MYSQL_PASSWORD=<your-db-password>`
 - `MYSQL_PORT=3307` (host port)
