@@ -37,7 +37,7 @@
 ### 1. Local Database Verification
 **Command Used**:
 ```powershell
-docker exec feedback-mysql mysql -uuniversal_user -puniversal_pass123 -D universal_feedback -e "SELECT COUNT(*) as total_records FROM feedback;"
+docker exec feedback-mysql mysql -uuniversal_user -p<your-db-password> -D universal_feedback -e "SELECT COUNT(*) as total_records FROM feedback;"
 ```
 
 **Result**: 
@@ -87,7 +87,7 @@ CREATE TABLE `feedback` (
 ### Issue #1: Initial Export Attempt Failed
 **Problem**:
 ```powershell
-docker exec feedback-mysql mysqldump -uuniversal_user -puniversal_pass123 --no-create-info --skip-triggers --compact universal_feedback feedback
+docker exec feedback-mysql mysqldump -uuniversal_user -p<your-db-password> --no-create-info --skip-triggers --compact universal_feedback feedback
 ```
 **Error**: `Access denied; you need (at least one of) the PROCESS privilege(s)`
 
@@ -324,7 +324,7 @@ INSERT INTO `feedback` (`id`, `user_name`, `user_email`, `product_id`, `rating`,
 
 **Step 1.1**: Verify local data
 ```powershell
-docker exec feedback-mysql mysql -uuniversal_user -puniversal_pass123 -D universal_feedback -e "SELECT COUNT(*) as total_records FROM feedback;"
+docker exec feedback-mysql mysql -uuniversal_user -p<your-db-password> -D universal_feedback -e "SELECT COUNT(*) as total_records FROM feedback;"
 # Result: 80 records
 ```
 
@@ -335,7 +335,7 @@ docker exec feedback-mysql mysql -uroot -proot -D universal_feedback -e "SHOW CR
 
 **Step 1.3**: First export attempt (failed)
 ```powershell
-docker exec feedback-mysql mysqldump -uuniversal_user -puniversal_pass123 --no-create-info --skip-triggers --compact universal_feedback feedback > backup_feedback.sql
+docker exec feedback-mysql mysqldump -uuniversal_user -p<your-db-password> --no-create-info --skip-triggers --compact universal_feedback feedback > backup_feedback.sql
 # Error: Access denied - PROCESS privilege needed
 ```
 
@@ -862,7 +862,7 @@ COMMIT;  -- or ROLLBACK if issues found
 MYSQL_ROOT_PASSWORD=root
 MYSQL_DATABASE=universal_feedback
 MYSQL_USER=universal_user
-MYSQL_PASSWORD=universal_pass123
+MYSQL_PASSWORD=<your-db-password>
 MYSQL_PORT=3307
 ```
 

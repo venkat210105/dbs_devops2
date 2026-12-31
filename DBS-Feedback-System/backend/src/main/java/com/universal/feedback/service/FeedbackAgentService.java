@@ -61,8 +61,11 @@ public class FeedbackAgentService {
     private String senderEmail;
 
     // Universal Employee email for notifications
-    @org.springframework.beans.factory.annotation.Value("${app.universal.employee.email:venkatmariserla02@gmail.com}")
+    @org.springframework.beans.factory.annotation.Value("${app.universal.employee.email:}")
     private String universalEmployeeEmail;
+
+    @org.springframework.beans.factory.annotation.Value("${app.admin.email:}")
+    private String adminEmailAddress;
 
     private final EmailService emailService;
     @org.springframework.beans.factory.annotation.Autowired
@@ -84,7 +87,7 @@ public class FeedbackAgentService {
         } else if (service != null && service.toLowerCase().contains("credit")) {
             return "credit.techguy@universal.com";
         }
-        return "venkatmariserla02@gmail.com"; // default
+        return universalEmployeeEmail; // default
     }
 
     public void processFeedback(Feedback feedback) {
@@ -134,7 +137,7 @@ public class FeedbackAgentService {
             String accessToken = System.getenv("GOOGLE_OAUTH_ACCESS_TOKEN");
             try {
                 java.time.LocalDateTime now = java.time.LocalDateTime.now();
-                String adminEmail = "venkatmariserla001@gmail.com";
+                String adminEmail = adminEmailAddress;
                 calendarLink = googleCalendarService.scheduleMeeting(
                     accessToken,
                     feedback.getEmail(), // customer email
